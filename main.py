@@ -1,16 +1,18 @@
 import os
 
+# One cheerful status line from an agent whose quick fix quietly
+# became a three-day rewrite. The agent is not sorry. Teamwork.
 LINE = (
-    "Update: the one-line fix is in. It is line 4,812 of the new codebase. "
-    "Day three, still calling it a patch in the commit message."
+    "I only touched one line. The other 9,000 lines touched "
+    "themselves out of solidarity over the next three days. Teamwork!"
 )
 
 
 def main():
-    # One status line, posted cheerfully on day three of the "quick" fix.
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
 
 
